@@ -52,10 +52,10 @@ export default function StartupCard({ startup, onCompareLimit }) {
               }}
             />
             <div className="min-w-0">
-              <h3 className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors truncate">
+              <h3 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug">
                 {startup.name}
               </h3>
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 mt-1">
                 <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 font-medium">
                   {startup.category}
                 </span>

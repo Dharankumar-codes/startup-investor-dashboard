@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import {
   FiArrowRight,
   FiAward,
@@ -13,7 +14,15 @@ import { seedUsers } from '../../data/users';
 
 export default function LandingPage() {
   const { loginAsDemo } = useAuth();
+  const navigate = useNavigate();
   const featured = seedStartups.slice(0, 3);
+
+  const handleDemoLogin = (role) => {
+    const res = loginAsDemo(role);
+    if (res?.success) {
+      navigate(role === 'FOUNDER' ? '/founder/dashboard' : '/investor/dashboard');
+    }
+  };
 
   const totalFundingMillions = (
     seedStartups.reduce((sum, item) => sum + (item.fundingValue || 0), 0) / 1000000
@@ -45,7 +54,7 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-lg mx-auto pt-2">
             <button
               type="button"
-              onClick={() => loginAsDemo('INVESTOR')}
+              onClick={() => handleDemoLogin('INVESTOR')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors"
             >
               <FiCompass className="w-4 h-4" />
@@ -55,7 +64,7 @@ export default function LandingPage() {
 
             <button
               type="button"
-              onClick={() => loginAsDemo('FOUNDER')}
+              onClick={() => handleDemoLogin('FOUNDER')}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-bold text-sm transition-colors"
             >
               <FiUsers className="w-4 h-4 text-indigo-400" />

@@ -200,11 +200,11 @@ export default function StartupComparison() {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-800 bg-slate-950/70">
-                    <th className="p-4 font-semibold uppercase tracking-wider text-slate-400 min-w-[160px]">
+                    <th className="p-4 font-semibold uppercase tracking-wider text-slate-400 min-w-[140px]">
                       Metric
                     </th>
                     {comparedStartups.map((startup) => (
-                      <th key={startup.id} className="p-4 min-w-[200px]">
+                      <th key={startup.id} className="p-4 min-w-[155px]">
                         <div className="flex items-start justify-between gap-2">
                           <Link
                             to={`/startup/${startup.id}`}
